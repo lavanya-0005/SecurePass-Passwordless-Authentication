@@ -1,246 +1,75 @@
-# 🛡️ SecurePass — Passwordless Biometric Authentication
+# SecurePass | Passwordless Authentication
 
-## 📌 Project Overview
+**[Try the live demo](https://lavanya-0005.github.io/Passwordless-Biometric-Auth/docs/)** · [Browser source](docs/) · [Flask API](app.py) · [LinkedIn](https://www.linkedin.com/in/lavanya-balaga-64b033319/)
 
-**SecurePass** is a Passwordless Biometric Authentication System developed as a **Final Year B.Tech Computer Science & Engineering project**.
+SecurePass is a B.Tech computer science project that explores how a face or voice sample can replace a typed password. Register an alias, try a second sample, then review the match result in the dashboard.
 
-The system provides an alternative to traditional password-based authentication by enabling users to register and authenticate using **facial recognition** and **voice-based biometric verification**.
+## Try it in your browser
 
-SecurePass also includes an **Admin Dashboard** for user management, authentication history, and report generation, providing a complete biometric authentication and monitoring solution.
+1. Open the live demo and choose **Face** or **Voice**. Enter a made-up username.
+2. For face registration, select **Start Camera**, center one face and select **Register Face**. For voice registration, select **Register Voice** and read the displayed phrase for five seconds.
+3. Use the same username and method to log in. Restart the camera for face login or repeat the phrase for voice login.
+4. Open **Dashboard** to review login attempts. Use **Reports** to save a PDF or download an Excel workbook.
 
----
+The demo processes samples in your browser. Refresh the page or select **Clear session** to clear profiles and history. Exported reports remain on your device.
 
-## 🎯 Project Objectives
+## How the two versions work
 
-- 🔐 Reduce dependency on traditional password-based authentication
-- 😀 Enable facial biometric registration and authentication
-- 🎤 Implement voice-based biometric registration and authentication
-- 👥 Provide centralized user management through an Admin Dashboard
-- 📜 Maintain authentication and login history
-- 📊 Generate reports for administrative analysis
-- 💾 Manage application data using SQLite
+| Feature | GitHub Pages demo | Local Flask application |
+| --- | --- | --- |
+| Interface | [docs/](docs/) | [frontend/](frontend/) |
+| Face matching | face-api.js in the browser | OpenCV, face_recognition and dlib |
+| Voice matching | Web Audio frequency comparison | Librosa MFCC features and cosine similarity |
+| Data | Current tab only | SQLite, local face encodings and audio files |
+| Reports | Browser print and Excel export | ReportLab and OpenPyXL |
 
----
+The browser demo runs independently of Flask. The local app records voice through the microphone on the computer running Python.
 
-## ✨ Key Features
+## Run locally on Windows
 
-### 😀 Face Authentication
+Download the repository using **Code → Download ZIP**, extract it and open the folder containing `app.py` in VS Code.
 
-- Face Registration
-- Face Login
-- Face Detection and Recognition
-- Biometric-based user verification
+### Browser demo
 
-### 🎤 Voice Authentication
+Run this command in the project folder and open [localhost:8000](http://localhost:8000/).
 
-- Voice Registration
-- Voice Login
-- Voice feature processing
-- Voice-based identity verification
-
-### 📊 Admin Dashboard
-
-- View registered users
-- Manage user information
-- Monitor authentication activity
-- View login history
-
-### 📄 Report Generation
-
-- Generate PDF reports
-- Generate Excel reports
-- Export application and user-related information
-
-### 🔒 Authentication System
-
-- Passwordless authentication workflow
-- Multi-biometric authentication support
-- Authentication history tracking
-- User registration and management
-
----
-
-## 🛠️ Technologies Used
-
-### 🌐 Frontend
-
-- HTML5
-- CSS3
-- JavaScript
-
-### ⚙️ Backend
-
-- Python
-- Flask
-- Flask-CORS
-
-### 🗄️ Database
-
-- SQLite
-
-### 🤖 Computer Vision & Face Processing
-
-- OpenCV
-- Face Recognition
-- Dlib
-
-### 🎙️ Voice Processing
-
-- Librosa
-- SoundDevice
-- NumPy
-- SciPy
-
-### 📊 Data & Report Generation
-
-- Pandas
-- ReportLab
-- OpenPyXL
-
----
-
-## 📂 Project Structure
-
-```text
-Passwordless-Biometric-Auth/
-│
-├── admin/          # Admin dashboard components
-├── database/       # Database-related files
-├── face/           # Face authentication modules
-├── face_data/      # Registered face data
-├── frontend/       # Frontend application files
-├── recordings/     # Voice recordings
-├── reports/        # Generated reports
-├── voice/          # Voice authentication modules
-│
-├── app.py          # Flask application entry point
-├── config.py       # Application configuration
-├── requirements.txt
-├── README.md
-└── .gitignore
+```powershell
+py -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
----
+### Flask application
 
-## ⚙️ Installation & Setup
+Use Python 3.10 with a webcam and microphone. Building dlib from source may require CMake and Visual Studio C++ Build Tools.
 
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/lavanya-0005/Passwordless-Biometric-Auth.git
+```powershell
+py -3.10 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install scikit-learn
+.\.venv\Scripts\python.exe app.py
 ```
 
-### 2. Navigate to the Project Directory
+Keep the backend running on port 5000. Open a second terminal in the project folder and serve the frontend.
 
-```bash
-cd Passwordless-Biometric-Auth
+```powershell
+py -m http.server 8080 --bind 127.0.0.1 --directory frontend
 ```
 
-### 3. Install Required Dependencies
+Open [localhost:8080](http://localhost:8080/) and allow camera access when prompted.
 
-```bash
-pip install -r requirements.txt
-```
+## Project structure
 
-### 4. Start the Flask Backend
+- [app.py](app.py) and [config.py](config.py) define API routes and initialize SQLite.
+- [face/](face/) and [voice/](voice/) handle enrollment and matching.
+- [admin/](admin/) provides user management and login statistics.
+- [reports/](reports/) generates PDF and Excel login reports.
 
-```bash
-python app.py
-```
+## Privacy and limitations
 
-### 5. Launch the Frontend
+Use your own samples and a test alias. Keep recordings, face encodings, databases and exported reports out of version control.
 
-Open the frontend `index.html` file using **Live Server** or another local web server.
+This academic prototype has no liveness detection. Photos, recordings or similar voices may produce false matches. The local admin routes lack access controls. Keep the Flask server on localhost and avoid using this project to protect real accounts or make attendance decisions.
 
----
+## Author
 
-## 🔄 System Workflow
-
-```text
-User Registration
-       ↓
-Choose Biometric Method
-       ↓
-Face / Voice Registration
-       ↓
-Biometric Data Processing
-       ↓
-User Authentication
-       ↓
-Identity Verification
-       ↓
-Authentication Result
-       ↓
-Login History & Admin Monitoring
-```
-
----
-
-## 💡 Skills Demonstrated
-
-- Python Application Development
-- Flask Backend Development
-- REST API Integration
-- Biometric Authentication Concepts
-- Computer Vision
-- Face Recognition
-- Voice Processing
-- Database Management
-- Frontend Development
-- Report Generation
-- Full-Stack Application Development
-
----
-
-## 🔗 Project Link
-
-💻 **[View Source Code](https://github.com/lavanya-0005/Passwordless-Biometric-Auth)**
-
----
-
-## 🔐 Security & Privacy
-
-Biometric authentication systems handle sensitive user data. This project is intended primarily for **academic and educational purposes**.
-
-For production deployment, additional security measures should be implemented, including:
-
-- Encryption of stored biometric data
-- Secure communication using HTTPS
-- Strong access controls
-- Secure API authentication
-- Biometric template protection
-- Privacy and data-retention policies
-
----
-
-## 🔮 Future Enhancements
-
-- 🔑 Add WebAuthn and Passkey support
-- 📱 Improve mobile responsiveness
-- ☁️ Add secure cloud deployment
-- 🔒 Implement encrypted biometric storage
-- 📧 Add authentication notifications
-- 📊 Enhance the Admin Dashboard with analytics
-- 🛡️ Add additional security and anti-spoofing mechanisms
-
----
-
-## 👩‍💻 Author
-
-### Lavanya Balaga
-
-**B.Tech — Computer Science & Engineering**
-
-💼 **LinkedIn:** [Lavanya Balaga](https://www.linkedin.com/in/lavanya-balaga-807ab2320)
-
-📧 **Email:** [balagalavanya21@gmail.com](mailto:balagalavanya21@gmail.com)
-
----
-
-<p align="center">
-  🔐 Building Secure and Intelligent Authentication Systems
-</p>
-
-<p align="center">
-  ⭐ If you find this project interesting, consider giving the repository a star!
-</p>
+**Lavanya Balaga** · B.Tech in Computer Science and Engineering  
+[LinkedIn](https://www.linkedin.com/in/lavanya-balaga-64b033319/) · [Email](mailto:balagalavanya21@gmail.com)
