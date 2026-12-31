@@ -1,0 +1,14 @@
+# Publish the demo only. Keep local app files and data off the Pages site.
+exclude:
+  - database
+  - admin
+  - frontend
+  - voice
+  - face
+  - reports
+  - recordings
+  - face_data
+  - app.py
+  - config.py
+  - requirements.txt
+  - README.md

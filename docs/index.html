@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SecurePass - Passwordless Biometric Authentication</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+<nav class="navbar">
+
+    <div class="logo">
+        🛡 <span>SecurePass</span>
+    </div>
+
+    <ul class="nav-links">
+
+        <li><a href="#home">Home</a></li>
+
+        <li><a href="#voice">Voice</a></li>
+
+        <li><a href="#face">Face</a></li>
+
+        <li><a href="#dashboard">Dashboard</a></li>
+
+        <li><a href="#users">Users</a></li>
+
+        <li><a href="#reports">Reports</a></li>
+
+        <li><button id="clear">Clear session</button></li>
+
+    </ul>
+
+</nav>
+
+<main class="container"><p class="notice">Portfolio demo · Use an alias and your own samples. Data stays in this tab until refresh or Clear session. No real account access.</p><section id="homePage" hidden><h1>🛡️ SecurePass</h1>
+
+    <p class="subtitle">
+        Passwordless Biometric Authentication System
+    </p>
+
+    <br>
+
+    <div class="cards">
+
+        <div class="card" onclick="location.href='#voice'">
+
+            <h2>🎤</h2>
+
+            <h3>Voice Authentication</h3>
+
+            <p>
+                Register and Login using your Voice.
+            </p>
+
+        </div>
+
+        <div class="card" onclick="location.href='#face'">
+
+            <h2>👤</h2>
+
+            <h3>Face Authentication</h3>
+
+            <p>
+                Start the camera, center one face and register. Restart the camera to log in..
+            </p>
+
+        </div>
+
+        <div class="card" onclick="location.href='#dashboard'">
+
+            <h2>📊</h2>
+
+            <h3>Session Dashboard</h3>
+
+            <p>
+                View users, login history and statistics.
+            </p>
+
+        </div>
+
+        <div class="card" onclick="location.href='#reports'">
+
+            <h2>📄</h2>
+
+            <h3>Reports</h3>
+
+            <p>
+                Download Login Reports in PDF & Excel.
+            </p>
+
+        </div>
+
+    </div>
+
+    <br><br>
+
+    
+</section><section id="facePage" hidden><h1>👤 Face Authentication</h1>
+
+    <p class="subtitle">
+        Start the camera, center one face and register. Restart the camera to log in.
+    </p>
+
+    <input
+        type="text"
+        id="faceName" maxlength="24" autocomplete="off"
+        placeholder="Enter Username">
+
+    <br><br>
+
+    <video
+        id="video"
+        width="400"
+        height="300"
+        autoplay muted
+        playsinline
+        style="border:2px solid #444;border-radius:10px;">
+    </video>
+
+    <canvas
+        id="canvas"
+        width="400"
+        height="300"
+        style="display:none;">
+    </canvas>
+
+    <br><br>
+
+    <button onclick="startCamera()">
+        🎥 Start Camera
+    </button>
+
+    <button onclick="registerFace()">
+        📷 Register Face
+    </button>
+
+    <button onclick="loginFace()">
+        😀 Face Login
+    </button>
+
+    <br><br>
+
+    <p id="faceResult" role="status"></p>
+
+    <br>
+
+    <button onclick="location.href='#home'">
+        ⬅ Back
+    </button>
+
+</section><section id="voicePage" hidden><h1>🎤 Voice Authentication</h1>
+
+<p class="subtitle">
+Say “I am testing my SecurePass voice today” for five seconds. Repeat the same phrase to log in. Voice similarity is experimental.
+</p>
+
+<input
+type="text"
+id="voiceName" maxlength="24" autocomplete="off"
+placeholder="Enter Username">
+
+<div class="buttons">
+
+<button onclick="registerUser()">
+Register Voice
+</button>
+
+<button onclick="loginUser()">
+Login
+</button>
+<br><br>
+
+<button onclick="location.href='#home'">
+    ⬅ Back
+</button>
+
+</div>
+
+<p id="voiceResult" role="status"></p>
+
+</section><section id="dashboardPage" hidden><h1>📊 Session Dashboard</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2 id="users">0</h2>
+            <p>👥 Total Users</p>
+        </div>
+
+        <div class="card">
+            <h2 id="voice">0</h2>
+            <p>🎤 Voice Logins</p>
+        </div>
+
+        <div class="card">
+            <h2 id="face">0</h2>
+            <p>😀 Face Logins</p>
+        </div>
+
+        <div class="card">
+            <h2 id="total">0</h2>
+            <p>🔐 Total Successful Logins</p>
+        </div>
+
+    </div>
+
+    <br><br>
+
+    <h2>📋 Login History</h2>
+
+    <div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Username</th>
+<th>Method</th>
+<th>Status</th>
+<th>Date & Time</th>
+</tr>
+
+</thead>
+
+<tbody id="history">
+
+</tbody>
+
+</table>
+
+</div>
+
+</section><section id="usersPage" hidden><h1>👥 User Management</h1>
+
+<br>
+
+<input
+type="text"
+id="search"
+placeholder="Search Username..."
+onkeyup="searchUser()">
+
+<br><br>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+<th>ID</th>
+<th>Username</th>
+<th>Registered On</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+<tbody id="usersTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<br>
+
+<button onclick="location.href='#home'">
+
+⬅ Back
+
+</button>
+
+</section><section id="reportsPage" hidden><h1>📄 Reports</h1>
+
+<p>Download this session’s login history. Exported files remain on your device.</p>
+
+<br>
+
+<button onclick="downloadPDF()">
+Print / Save as PDF
+</button>
+
+<br><br>
+
+<button onclick="downloadExcel()">
+Download Excel Report
+</button>
+
+<br><br>
+
+<button onclick="location.href='#home'">
+Back
+</button>
+
+</section></main><script src="face-api.js"></script><script src="excel.js"></script><script src="app.js"></script></body></html>
