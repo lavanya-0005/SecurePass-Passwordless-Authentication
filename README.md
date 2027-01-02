@@ -1,6 +1,6 @@
 # SecurePass | Passwordless Authentication
 
-**[Try the live demo](https://lavanya-0005.github.io/SecurePass-Passwordless-Authentication/docs/)** · [Browser source](docs/) · [Flask API](app.py) · [LinkedIn](https://www.linkedin.com/in/lavanya-balaga-64b033319/)
+**[Try the live demo](https://lavanya-0005.github.io/SecurePass-Passwordless-Authentication/docs/)** · [Browser source](docs/) · [Flask API](app.py) · [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/lavanya-balaga-64b033319/)
 
 SecurePass is a B.Tech computer science project that explores how a face or voice sample can replace a typed password. Register an alias, try a second sample, then review the match result in the dashboard.
 
@@ -72,4 +72,4 @@ This academic prototype has no liveness detection. Photos, recordings or similar
 ## Author
 
 **Lavanya Balaga** · B.Tech in Computer Science and Engineering  
-[LinkedIn](https://www.linkedin.com/in/lavanya-balaga-64b033319/) · [Email](mailto:balagalavanya21@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/lavanya-balaga-64b033319/) · [Email](mailto:balagalavanya21@gmail.com)
